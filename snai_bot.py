@@ -5,6 +5,7 @@ Analizza le quote SNAI, identifica opportunità con Kelly conservativo,
 e invia proposte su Telegram solo quando trova valore reale.
 """
 
+import os
 import requests
 import json
 import time
@@ -15,8 +16,8 @@ from datetime import datetime, date
 from pathlib import Path
 
 # ─── CONFIGURAZIONE ───────────────────────────────────────────────────────────
-TELEGRAM_TOKEN = "8647254480:AAHtGVbH5-IAYliTXjcVpKFmMkM2gjSV_Zs"
-CHAT_ID = "269857169"
+TELEGRAM_TOKEN = os.environ.get("TELEGRAM_TOKEN", "")
+CHAT_ID = os.environ.get("CHAT_ID", "")
 BANKROLL = 100.0          # € iniziali
 TARGET_DAILY = 0.03       # +3% al giorno
 MIN_VALUE_EDGE = 0.04     # soglia minima di valore atteso (4%)
